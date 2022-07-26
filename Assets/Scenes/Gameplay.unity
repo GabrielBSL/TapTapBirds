@@ -1560,6 +1560,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pointsText: {fileID: 2032537251}
   outlinePointsText: {fileID: 226035920}
+  groundEffector: {fileID: 1498657140}
   mainCanvasGroup: {fileID: 2066915241}
   timeToBecomeTransparent: 0.6
   transitionCanvasGroup: {fileID: 1805433172}

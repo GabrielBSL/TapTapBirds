@@ -11,6 +11,7 @@ public class GameManager : MonoBehaviour
     [Header("Gameplay")]
     [SerializeField] private TextMeshProUGUI pointsText;
     [SerializeField] private TextMeshProUGUI outlinePointsText;
+    [SerializeField] private GroundMovementEffector groundEffector;
 
     [Header("MainCanvas")]
     [SerializeField] private CanvasGroup mainCanvasGroup;
@@ -79,6 +80,7 @@ public class GameManager : MonoBehaviour
     private IEnumerator GameOverSequence()
     {
         hitCanvasGroup.gameObject.SetActive(true);
+        groundEffector.Move = false;
 
         LeanTween.value(1, 0, hitBlinkDuration)
             .setEaseOutCubic()
