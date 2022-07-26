@@ -144,7 +144,7 @@ TextureImporter:
         width: 178
         height: 48
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -165,7 +165,7 @@ TextureImporter:
         width: 184
         height: 50
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -178,78 +178,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: message_5
-      rect:
-        serializedVersion: 2
-        x: 71
-        y: 66
-        width: 38
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ce14805574e1eb500800000000000000
-      internalID: 413801507482780140
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: message_6
-      rect:
-        serializedVersion: 2
-        x: 83
-        y: 46
-        width: 14
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8e55cf3fbae14cef0800000000000000
-      internalID: -88912368758925848
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: message_7
-      rect:
-        serializedVersion: 2
-        x: 35
-        y: 14
-        width: 42
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cad15cbbdd7a677d0800000000000000
-      internalID: -2920962737523319380
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: message_9
       rect:
         serializedVersion: 2
-        x: 81
+        x: 35
         y: 0
-        width: 22
-        height: 36
+        width: 114
+        height: 98
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -257,27 +194,6 @@ TextureImporter:
       bones: []
       spriteID: 1d6f6254aa321e160800000000000000
       internalID: 7052957705650501329
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: message_11
-      rect:
-        serializedVersion: 2
-        x: 107
-        y: 14
-        width: 42
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: eff356ed8f8806690800000000000000
-      internalID: -7610932767791693826
       vertices: []
       indices: 
       edges: []

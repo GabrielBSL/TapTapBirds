@@ -1,0 +1,25 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class MenuManager : MonoBehaviour
+{
+    [SerializeField] private CanvasGroup MainCanvasGroup;
+    [SerializeField] private CanvasGroup TransitionCanvasGroup;
+    [SerializeField] private float transitionDuration;
+
+    public void StartGame()
+    {
+        MainCanvasGroup.interactable = false;
+        TransitionCanvasGroup.gameObject.SetActive(true);
+
+        LeanTween.value(0, 1, transitionDuration)
+            .setOnUpdate((float value) => {
+                TransitionCanvasGroup.alpha = value;
+            })
+            .setOnComplete(() => {
+                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+            });
+    }
+}
