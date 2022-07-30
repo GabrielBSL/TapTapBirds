@@ -9,7 +9,12 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private CanvasGroup TransitionCanvasGroup;
     [SerializeField] private float transitionDuration;
 
-    public void StartGame()
+    public void LoadSceneByIndex(int index)
+    {
+        StartSceneTransition(index);
+    }
+
+    private void StartSceneTransition(int index)
     {
         MainCanvasGroup.interactable = false;
         TransitionCanvasGroup.gameObject.SetActive(true);
@@ -20,7 +25,7 @@ public class MenuManager : MonoBehaviour
                 TransitionCanvasGroup.alpha = value;
             })
             .setOnComplete(() => {
-                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+                SceneManager.LoadScene(index);
             });
     }
 }
