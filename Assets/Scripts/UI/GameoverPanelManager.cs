@@ -43,8 +43,12 @@ public class GameoverPanelManager : MonoBehaviour
 
     IEnumerator GameoverPanelAnimationSequence()
     {
+        HighscoreText.text = PlayerPrefs.GetInt("highscore").ToString();
+
         gameoverTextTransform.TryGetComponent(out Image gameoverTextImage);
         gameoverTextTransform.gameObject.SetActive(true);
+
+        AudioManager.Instance.PlayClip("swoosh");
 
         LeanTween.value(0, 1, textAnimationDuration)
             .setOnUpdate((float value) =>
@@ -61,6 +65,8 @@ public class GameoverPanelManager : MonoBehaviour
 
         yield return new WaitForSeconds(durationToGameoverPanel);
 
+        AudioManager.Instance.PlayClip("swoosh");
+
         var initialPanelPositionY = gameoverPanelTransform.anchoredPosition.y;
         gameoverPanelTransform.anchoredPosition = new Vector2(gameoverPanelTransform.anchoredPosition.x, -GetComponent<RectTransform>().rect.height);
         gameoverPanelTransform.gameObject.SetActive(true);
@@ -71,11 +77,21 @@ public class GameoverPanelManager : MonoBehaviour
 
         yield return new WaitForSeconds(panelAnimationDuration);
 
-        /*
-         * 
-         * Neste trecho será feita a animação da pontuação do jogo, onde, por um breve período de tempo, o texto da pontuação final vai sendo constantemente atualizada até chegar ao score final
-         * 
-         */
+        LeanTween.value(0, GameManager.Instance.CurrentPoint, durationToScoreAnimation)
+            .setOnUpdate((float value) =>
+            {
+                finalCurrentScoreText.text = Mathf.RoundToInt(value).ToString();
+            })
+            .setOnComplete(() =>
+            {
+                finalCurrentScoreText.text = GameManager.Instance.CurrentPoint.ToString();
+
+                if (GameManager.Instance.CurrentPoint > PlayerPrefs.GetInt("highscore"))
+                {
+                    PlayerPrefs.SetInt("highscore", GameManager.Instance.CurrentPoint);
+                    HighscoreText.text = GameManager.Instance.CurrentPoint.ToString();
+                }
+            });
 
         yield return new WaitForSeconds(scoreAnimationDuration);
 
