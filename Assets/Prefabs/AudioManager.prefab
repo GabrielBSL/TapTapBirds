@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &845105775048864412
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 845105775048864414}
+  - component: {fileID: 845105775048864413}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &845105775048864414
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 845105775048864412}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &845105775048864413
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 845105775048864412}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1637aae90e2c7cc428da5bcbac48a483, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sounds:
+  - Source: {fileID: 0}
+    Name: die
+    Clip: {fileID: 8300000, guid: 7b03289349dd81d43b72c07e92238bac, type: 3}
+    volume: 1
+  - Source: {fileID: 0}
+    Name: hit
+    Clip: {fileID: 8300000, guid: 20d6cbb3e20f35449af58f70496a4629, type: 3}
+    volume: 1
+  - Source: {fileID: 0}
+    Name: point
+    Clip: {fileID: 8300000, guid: ee14a16e6f9330e4eacce8a1d144900f, type: 3}
+    volume: 1
+  - Source: {fileID: 0}
+    Name: swoosh
+    Clip: {fileID: 8300000, guid: 3e64d69cd39a14f45b87ae6dce005dc0, type: 3}
+    volume: 1
+  - Source: {fileID: 0}
+    Name: wing
+    Clip: {fileID: 8300000, guid: 3a232d90a5386674e998e5efb7cf0e99, type: 3}
+    volume: 1
