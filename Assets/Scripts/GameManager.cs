@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
+using System;
 
 public class GameManager : MonoBehaviour
 {
@@ -12,6 +13,13 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI pointsText;
     [SerializeField] private TextMeshProUGUI outlinePointsText;
     [SerializeField] private GroundMovementEffector groundEffector;
+
+    [Header("Pipe")]
+    [SerializeField] private GameObject pipeObject;
+    [SerializeField] private Vector2 heightLimits;
+    [SerializeField] private float XSpawnPosition;
+    [SerializeField] private float firstPipeTime;
+    [SerializeField] private float timeBetweenPipes;
 
     [Header("MainCanvas")]
     [SerializeField] private CanvasGroup mainCanvasGroup;
@@ -29,13 +37,22 @@ public class GameManager : MonoBehaviour
     [Header("GameOver")]
     [SerializeField] private CanvasGroup gameOverCanvas;
 
+    public event Action<bool> GameoverEvent;
+
     public int CurrentPoint { get; private set; }
 
     private bool gameStarted;
     private bool gameIsOver;
 
+    private Coroutine pipeCoroutine;
+
     private void Awake()
     {
+        if (!PlayerPrefs.HasKey("highscore"))
+        {
+            PlayerPrefs.SetInt("highscore", 0);
+        }
+
         Instance = this;
 
         transitionCanvasGroup.gameObject.SetActive(true);
@@ -50,12 +67,38 @@ public class GameManager : MonoBehaviour
             });
     }
 
-    public void StartGameplay()
+    private IEnumerator PipeSpawnerEnumerator()
+    {
+        yield return new WaitForSeconds(firstPipeTime);
+
+        while (true)
+        {
+            float pipeHeight = UnityEngine.Random.Range(heightLimits.y, heightLimits.x);
+
+            Instantiate(pipeObject, new Vector2(XSpawnPosition, pipeHeight), Quaternion.identity);
+            yield return new WaitForSeconds(timeBetweenPipes);
+        }
+    }
+
+    private void OnEnable()
+    {
+        UITouchInteraction.Instance.TouchResponse += StartGameplay;
+    }
+
+    private void OnDisable()
+    {
+
+        UITouchInteraction.Instance.TouchResponse -= StartGameplay;
+    }
+
+    public void StartGameplay(bool value)
     {
         if (gameStarted)
         {
             return;
         }
+
+        pipeCoroutine = StartCoroutine(PipeSpawnerEnumerator());
         gameStarted = true;
 
         LeanTween.value(1, 0, timeToBecomeTransparent)
@@ -73,6 +116,9 @@ public class GameManager : MonoBehaviour
         {
             return;
         }
+
+        StopCoroutine(pipeCoroutine);
+        GameoverEvent?.Invoke(true);
         gameIsOver = true;
         StartCoroutine(GameOverSequence());
     }
@@ -111,6 +157,7 @@ public class GameManager : MonoBehaviour
     {
         mainCanvasGroup.interactable = false;
         transitionCanvasGroup.gameObject.SetActive(true);
+        AudioManager.Instance.PlayClip("swoosh");
 
         LeanTween.value(0, 1, transitionOutDuration)
             .setOnUpdate((float value) => {
