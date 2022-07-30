@@ -22,6 +22,10 @@ public class GameoverPanelManager : MonoBehaviour
     [SerializeField] private float durationToScoreAnimation;
     [SerializeField] private float scoreAnimationDuration;
 
+    [Header("Medals")]
+    [SerializeField] private Image medalImage;
+    [SerializeField] private List<Sprite> medals = new List<Sprite>();
+
     [Header("GameoverButtons")]
     [SerializeField] private GameObject buttons;
 
@@ -94,6 +98,12 @@ public class GameoverPanelManager : MonoBehaviour
             });
 
         yield return new WaitForSeconds(scoreAnimationDuration);
+
+        if(GameManager.Instance.CurrentPoint >= 10)
+        {
+            medalImage.gameObject.SetActive(true);
+            medalImage.sprite = medals[Mathf.FloorToInt(Mathf.Min(GameManager.Instance.CurrentPoint, 40) / 10)];
+        }
 
         buttons.SetActive(true);
     }
