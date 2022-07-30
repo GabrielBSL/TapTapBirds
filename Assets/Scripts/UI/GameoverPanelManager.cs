@@ -102,7 +102,7 @@ public class GameoverPanelManager : MonoBehaviour
         if(GameManager.Instance.CurrentPoint >= 10)
         {
             medalImage.gameObject.SetActive(true);
-            medalImage.sprite = medals[Mathf.FloorToInt(Mathf.Min(GameManager.Instance.CurrentPoint, 40) / 10)];
+            medalImage.sprite = medals[Mathf.FloorToInt(Mathf.Min(GameManager.Instance.CurrentPoint, 40) / 10) - 1];
         }
 
         buttons.SetActive(true);
